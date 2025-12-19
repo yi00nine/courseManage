@@ -1,0 +1,30 @@
+{
+  "name": "text2image",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "amfe-flexible": "^2.2.1",
+    "axios": "^1.8.3",
+    "less": "^4.4.0",
+    "lodash": "^4.17.21",
+    "postcss-pxtorem": "^6.1.0",
+    "vant": "^4.9.22",
+    "vue": "^3.5.13",
+    "vue-lazyload": "^3.0.0",
+    "vue-router": "^4.5.1",
+    "vue-waterfall-plugin-next": "^2.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vitejs/plugin-vue-jsx": "^4.2.0",
+    "tailwindcss": "^4.1.11",
+    "vite": "^6.3.5"
+  }
+}

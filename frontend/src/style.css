@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #FA8919;
+}
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px; /* 确保基础字体大小 */
+}
+
+/* 移动端适配 */
+* {
+  box-sizing: border-box;
+}
+
+/* 确保在移动端正常显示 */
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
