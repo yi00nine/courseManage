@@ -46,3 +46,4 @@ def delete_existing_student(student_id: int, db: Session = Depends(get_db)):
     if db_student is None:
         raise HTTPException(status_code=404, detail="学生不存在")
     return success_response(data={"deleted": True}, message="删除学生成功")
+

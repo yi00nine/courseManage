@@ -17,5 +17,11 @@ export const recordAPI = {
   updateRecord: (id, data) => put(`${API_BASE}/class_record/${id}`, data),
 
   // 删除上课记录
-  deleteRecord: (id) => del(`${API_BASE}/class_record/${id}`)
+  deleteRecord: (id) => del(`${API_BASE}/class_record/${id}`),
+
+  // 统计每个月的金额
+  getMonthlyStats: () => get(`${API_BASE}/class_record/monthly-amounts/`),
+
+  // 统计每个学生的金额
+  getStudentStats: () => get(`${API_BASE}/class_record/student-amounts/`)
 }

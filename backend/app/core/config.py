@@ -15,7 +15,10 @@ class Settings(BaseSettings):
     MYSQL_PASSWORD: str = os.getenv("MYSQL_PASSWORD", "123")
     MYSQL_DATABASE: str = os.getenv("MYSQL_DATABASE", "contract_check")
     SQLALCHEMY_DATABASE_URI: Optional[str] = None
-    
+    USER_NAME: str = os.getenv("USER_NAME", "admin")
+    USER_PASSWORD: str = os.getenv("USER_PASSWORD", "admin")
+    TEST_TOKEN: str = os.getenv("TEST_TOKEN", "admin")
+
     @property
     def get_database_url(self) -> str:
         return (

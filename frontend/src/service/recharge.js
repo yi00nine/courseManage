@@ -9,5 +9,6 @@ export const rechargeAPI = {
 
   // 创建充值记录
   createRechargeRecord: (data) => post(`${API_BASE}/recharge/`, data),
-
+  // 删除充值记录
+  deleteRechargeRecord: (id) => del(`${API_BASE}/recharge/${id}`),
 }

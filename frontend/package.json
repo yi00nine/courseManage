@@ -12,6 +12,8 @@
     "@tailwindcss/vite": "^4.1.10",
     "amfe-flexible": "^2.2.1",
     "axios": "^1.8.3",
+    "echarts": "^6.0.0",
+    "element-plus": "^2.13.0",
     "less": "^4.4.0",
     "lodash": "^4.17.21",
     "postcss-pxtorem": "^6.1.0",

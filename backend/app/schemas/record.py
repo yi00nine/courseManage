@@ -2,18 +2,19 @@ from pydantic import BaseModel
 from typing import Optional
 from decimal import Decimal
 from datetime import date, time
-from app.models.record import ClassStatus
+from app.models.record import ClassStatus, DeductionType
 
 
 class ClassRecordBase(BaseModel):
     student_id: int
     recharge_record_id: Optional[int] = None
     class_date: date
-    class_start: time
-    class_end: time
-    hours: Decimal
+    class_start: Optional[time] = None
+    class_end: Optional[time] = None
+    hours: Optional[Decimal] = None
     status: ClassStatus = ClassStatus.scheduled
-    final_price_per_hour: Decimal
+    deduction_type: DeductionType = DeductionType.NON_BALANCE
+    final_price_per_hour: Optional[Decimal] = None
     remark: Optional[str] = None
 
 
@@ -28,6 +29,7 @@ class ClassRecordUpdate(BaseModel):
     class_end: Optional[time] = None
     hours: Optional[Decimal] = None
     status: Optional[ClassStatus] = None
+    deduction_type: DeductionType = DeductionType.NON_BALANCE
     final_price_per_hour: Optional[Decimal] = None
     remark: Optional[str] = None
 

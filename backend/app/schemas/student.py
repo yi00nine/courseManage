@@ -9,6 +9,7 @@ class StudentBase(BaseModel):
     phone: Optional[str] = None
     status: StudentStatus = StudentStatus.active
     price_per_hour: Optional[Decimal] = None
+    remaining_balance: Optional[Decimal] = None
 
 
 class StudentCreate(StudentBase):
@@ -21,8 +22,6 @@ class StudentUpdate(StudentBase):
 
 class Student(StudentBase):
     id: int
-    remaining_balance: Optional[Decimal] = None
-    latest_discount_price: Optional[Decimal] = None
 
     class Config:
         from_attributes = True

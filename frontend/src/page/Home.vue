@@ -8,7 +8,8 @@
       <van-grid-item icon="edit" text="上课记录" to="/Record" />
       <van-grid-item
         icon="photo-o"
-        text="统计分析（暂未开放）"
+        text="统计分析"
+        to="/Analyse"
       />
     </van-grid>
   </div>

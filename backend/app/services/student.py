@@ -1,52 +1,31 @@
-from sqlalchemy.orm import Session
-from app.models.student import Student
+from sqlalchemy.orm import Session, selectinload
+from sqlalchemy import func, case
+from app.models.student import Student, StudentStatus
 from app.schemas.student import StudentCreate, StudentUpdate
 from app.models.recharge import StudentRechargeRecord
-from app.models.record import ClassRecord, ClassStatus
+from app.models.record import ClassRecord, ClassStatus, DeductionType
 from decimal import Decimal
 
 
 def get_students(db: Session, skip: int = 0, limit: int = 100):
-    students = db.query(Student).offset(skip).limit(limit).all()
-    result = []
-    for student in students:
-        # 计算总充值金额
-        total_recharge = Decimal(0)
+    
 
-        valid_recharges = sorted(
-            student.recharge_records,
-            key=lambda x: x.created_at if hasattr(x, 'created_at') else x.recharge_date,
-            reverse=True
-        )
-        # 2. 提取最新充值记录的优惠单价（无则用学生基础单价）
-        latest_discount_price = None
-        if valid_recharges:
-            latest_recharge = valid_recharges[0]
-            latest_discount_price = latest_recharge.actual_price_per_hour
-
-        for recharge in student.recharge_records:
-            price = recharge.actual_price_per_hour or student.price_per_hour or Decimal(0)
-            total_recharge += recharge.recharge_hours * price
-        
-        # 计算总消费金额
-        total_consumed = Decimal(0)
-        for record in student.class_records:
-            if record.status == ClassStatus.completed:
-                total_consumed += record.total_amount
-        
-        remaining_balance = total_recharge - total_consumed
-        
-        student_dict = {
-            "id": student.id,
-            "name": student.name,
-            "phone": student.phone,
-            "status": student.status,
-            "price_per_hour": student.price_per_hour,
-            "remaining_balance": remaining_balance,
-            "latest_discount_price": latest_discount_price
-        }
-        result.append(student_dict)
-    return result
+    students = db.query(Student).filter(Student.status == StudentStatus.active).offset(skip).limit(limit).all()
+    # result = []
+    # for student in students:
+    #     student_dict = {
+    #         "id": student.id,
+    #         "name": student.name,
+    #         "phone": student.phone,
+    #         "status": student.status,
+    #         "price_per_hour": student.price_per_hour,
+    #         "remaining_balance": student.remaining_balance,
+    #         # "latest_discount_price": latest_discount_price
+    #     }
+    #     result.append(student_dict)
+    # 根据状态排序
+    # result.sort(key=lambda x: 0 if x["status"].value == "active" else 1)
+    return students
 
 
 def get_student(db: Session, student_id: int):

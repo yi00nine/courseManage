@@ -38,7 +38,7 @@ def update_existing_recharge_record(record_id: int, record: StudentRechargeRecor
     return success_response(data={"updated": False}, message="充值记录创建后无法修改")
 
 
-@router.delete("/{record_id}", response_model=ApiResponse[dict])
+@router.delete("/{record_id}", response_model=ApiResponse[StudentRechargeRecord])
 def delete_existing_recharge_record(record_id: int, db: Session = Depends(get_db)):
-    # 充值记录创建后无法删除
-    return success_response(data={"deleted": False}, message="充值记录创建后无法删除")
+    record = delete_recharge_record(db, recharge_id=record_id)
+    return success_response(data=record, message="删除充值记录成功")
